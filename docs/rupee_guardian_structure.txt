@@ -1,0 +1,226 @@
+rupee-guardian/
+│
+├── frontend/
+│   ├── app.py
+│   ├── config.py
+│   │
+│   ├── pages/
+│   │   ├── 01_dashboard.py
+│   │   ├── 02_transactions.py
+│   │   ├── 03_import_data.py
+│   │   ├── 04_budgets.py
+│   │   ├── 05_goals.py
+│   │   ├── 06_loans.py
+│   │   ├── 07_investments.py
+│   │   ├── 08_analytics.py
+│   │   └── 09_ai_assistant.py
+│   │
+│   ├── components/
+│   │   ├── sidebar.py
+│   │   ├── metric_cards.py
+│   │   ├── charts.py
+│   │   ├── transaction_table.py
+│   │   ├── financial_summary.py
+│   │   └── chat_interface.py
+│   │
+│   ├── services/
+│   │   ├── api_client.py
+│   │   ├── auth_service.py
+│   │   └── session_service.py
+│   │
+│   └── utils/
+│       ├── formatters.py
+│       └── validators.py
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   ├── dependencies.py
+│   │   │
+│   │   ├── api/
+│   │   │   ├── router.py
+│   │   │   └── routes/
+│   │   │       ├── auth.py
+│   │   │       ├── profile.py
+│   │   │       ├── accounts.py
+│   │   │       ├── transactions.py
+│   │   │       ├── imports.py
+│   │   │       ├── budgets.py
+│   │   │       ├── goals.py
+│   │   │       ├── loans.py
+│   │   │       ├── investments.py
+│   │   │       ├── dashboard.py
+│   │   │       ├── analytics.py
+│   │   │       └── assistant.py
+│   │   │
+│   │   ├── core/
+│   │   │   ├── security.py
+│   │   │   ├── exceptions.py
+│   │   │   ├── logging.py
+│   │   │   └── constants.py
+│   │   │
+│   │   ├── db/
+│   │   │   ├── base.py
+│   │   │   ├── session.py
+│   │   │   └── init_db.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── financial_profile.py
+│   │   │   ├── account.py
+│   │   │   ├── category.py
+│   │   │   ├── transaction.py
+│   │   │   ├── import_batch.py
+│   │   │   ├── budget.py
+│   │   │   ├── goal.py
+│   │   │   ├── loan.py
+│   │   │   ├── investment.py
+│   │   │   ├── investment_transaction.py
+│   │   │   ├── investment_valuation.py
+│   │   │   ├── financial_snapshot.py
+│   │   │   └── chat.py
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── common.py
+│   │   │   ├── auth.py
+│   │   │   ├── profile.py
+│   │   │   ├── account.py
+│   │   │   ├── transaction.py
+│   │   │   ├── import_data.py
+│   │   │   ├── budget.py
+│   │   │   ├── goal.py
+│   │   │   ├── loan.py
+│   │   │   ├── investment.py
+│   │   │   ├── analytics.py
+│   │   │   └── assistant.py
+│   │   │
+│   │   ├── repositories/
+│   │   │   ├── base.py
+│   │   │   ├── user_repository.py
+│   │   │   ├── transaction_repository.py
+│   │   │   ├── budget_repository.py
+│   │   │   ├── goal_repository.py
+│   │   │   ├── loan_repository.py
+│   │   │   ├── investment_repository.py
+│   │   │   └── snapshot_repository.py
+│   │   │
+│   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── profile_service.py
+│   │   │   ├── transaction_service.py
+│   │   │   ├── import_service.py
+│   │   │   ├── categorization_service.py
+│   │   │   ├── budget_service.py
+│   │   │   ├── goal_service.py
+│   │   │   ├── loan_service.py
+│   │   │   ├── investment_service.py
+│   │   │   └── snapshot_service.py
+│   │   │
+│   │   ├── finance/
+│   │   │   ├── cashflow.py
+│   │   │   ├── expense_calculator.py
+│   │   │   ├── budget_calculator.py
+│   │   │   ├── savings_calculator.py
+│   │   │   ├── goal_calculator.py
+│   │   │   ├── affordability_calculator.py
+│   │   │   ├── loan_calculator.py
+│   │   │   ├── investment_calculator.py
+│   │   │   ├── networth_calculator.py
+│   │   │   ├── projection_calculator.py
+│   │   │   └── financial_health.py
+│   │   │
+│   │   ├── analytics/
+│   │   │   ├── expense_analyzer.py
+│   │   │   ├── budget_analyzer.py
+│   │   │   ├── trend_analyzer.py
+│   │   │   ├── anomaly_detector.pya
+│   │   │   ├── spending_patterns.py
+│   │   │   ├── portfolio_analyzer.py
+│   │   │   └── report_generator.py
+│   │   │
+│   │   ├── agents/
+│   │   │   ├── graph.py
+│   │   │   ├── state.py
+│   │   │   ├── router.py
+│   │   │   ├── prompts.py
+│   │   │   ├── llm.py
+│   │   │   ├── response_validator.py
+│   │   │   │
+│   │   │   ├── context/
+│   │   │   │   ├── context_builder.py
+│   │   │   │   ├── profile_context.py
+│   │   │   │   ├── expense_context.py
+│   │   │   │   ├── budget_context.py
+│   │   │   │   ├── goal_context.py
+│   │   │   │   ├── loan_context.py
+│   │   │   │   ├── investment_context.py
+│   │   │   │   └── projection_context.py
+│   │   │   │
+│   │   │   └── tools/
+│   │   │       ├── financial_summary.py
+│   │   │       ├── expense_tools.py
+│   │   │       ├── budget_tools.py
+│   │   │       ├── goal_tools.py
+│   │   │       ├── affordability_tools.py
+│   │   │       ├── loan_tools.py
+│   │   │       ├── investment_tools.py
+│   │   │       └── projection_tools.py
+│   │   │
+│   │   └── utils/
+│   │       ├── date_utils.py
+│   │       ├── money_utils.py
+│   │       ├── csv_utils.py
+│   │       └── decimal_utils.py
+│   │
+│   ├── migrations/
+│   │   ├── env.py
+│   │   └── versions/
+│   │
+│   └── alembic.ini
+│
+├── tests/
+│   ├── unit/
+│   │   ├── test_cashflow.py
+│   │   ├── test_expenses.py
+│   │   ├── test_budget.py
+│   │   ├── test_goals.py
+│   │   ├── test_affordability.py
+│   │   ├── test_loans.py
+│   │   ├── test_investments.py
+│   │   └── test_projections.py
+│   │
+│   ├── integration/
+│   │   ├── test_transactions_api.py
+│   │   ├── test_import_pipeline.py
+│   │   ├── test_financial_context.py
+│   │   └── test_assistant_graph.py
+│   │
+│   └── fixtures/
+│       ├── sample_transactions.csv
+│       └── sample_financial_profile.json
+│
+├── data/
+│   ├── sample/
+│   └── templates/
+│
+├── scripts/
+│   ├── seed_categories.py
+│   └── create_admin.py
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database_schema.md
+│   ├── calculation_specification.md
+│   ├── llm_context_specification.md
+│   └── api_documentation.md
+│
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── Dockerfile
+├── docker-compose.yml
+├── pyproject.toml
+├── requirements.txt
+├── README.md
+└── LICENSE

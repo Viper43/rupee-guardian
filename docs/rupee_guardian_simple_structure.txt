@@ -1,0 +1,19 @@
+rupee-guardian-analytics/
+│
+├── app.py
+│
+├── analytics/
+│   ├── __init__.py
+│   ├── validation.py
+│   ├── calculations.py
+│   └── trends.py
+│
+├── sample_data/
+│   └── sample_transactions.csv
+│
+├── tests/
+│   ├── test_calculations.py
+│   └── test_validation.py
+│
+├── requirements.txt
+└── README.md
