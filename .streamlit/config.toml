@@ -1,0 +1,27 @@
+[server]
+# Only this computer can open the app. It has no login, so don't open it to the network.
+address = "localhost"
+showEmailPrompt = false
+
+[theme]
+base = "light"
+primaryColor = "#5b3fd6"
+backgroundColor = "#f8f7fd"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#1f1b3d"
+borderColor = "#e4e1f3"
+baseRadius = "10px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#231d4f"
+secondaryBackgroundColor = "#3a3180"
+textColor = "#efedfb"
+primaryColor = "#a796ff"
+borderColor = "#3a3180"
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

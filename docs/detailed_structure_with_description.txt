@@ -1,3 +1,25 @@
+LONG-TERM PLAN, NOT THE CURRENT FILES
+Updated: 24 December 2026
+
+This is the larger system planned for later. Version 1 is a smaller Streamlit app.
+For its real files, see rupee_guardian_simple_structure.txt. For the order of what comes next, see PLAN.md.
+
+Already built in version 1, and where:
+  frontend/pages 01, 08, 09        -> ui/pages/dashboard.py, insights.py, assistant.py
+  frontend/pages 02, 03            -> ui/pages/add_expense.py
+  frontend/pages 04                -> ui/pages/settings.py (limits), dashboard.py and insights.py (results)
+  frontend/pages 05                -> ui/pages/goals.py
+  My Plan (new, not in this list)  -> ui/pages/plan.py, finance/routes.py, finance/saving_options.py
+  frontend/components              -> ui/style.py, ui/charts.py, ui/common.py
+  backend/app/finance              -> finance/ (except loans, investments and net worth)
+  backend/app/analytics            -> finance/insights.py (except the portfolio and report files)
+  backend/app/agents               -> agents/ (except loans and investments)
+  backend/app/utils                -> utils/
+  tests                            -> tests/
+
+Not built yet:
+  Loans and Investments pages, net worth, automatic categorisation, reports,
+  FastAPI (api, schemas, services), database (db, models, repositories, migrations), login, Docker
 
 rupee-guardian/
 │

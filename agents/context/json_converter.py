@@ -1,13 +1,18 @@
-from utils.csv_utils import get_data
-from finance.cashflow import cashflow
+import json
+from datetime import date
 
-def calculate_required_data():
-    data = get_data()
-    statement = cashflow(data)
-
-    print(statement)
+import numpy as np
+import pandas as pd
 
 
+def _convert(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, (date, pd.Timestamp)):
+        return value.strftime("%Y-%m-%d")
+    raise TypeError(f"Can't turn {type(value).__name__} into JSON")
 
-if __name__ == "__main__":
-    calculate_required_data()
+
+def to_json(value):
+    """Turn a context or a tool result into JSON text for the AI."""
+    return json.dumps(value, default=_convert, ensure_ascii=False)
