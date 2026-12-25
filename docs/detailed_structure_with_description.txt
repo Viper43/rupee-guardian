@@ -1,0 +1,250 @@
+LONG-TERM PLAN, NOT THE CURRENT FILES
+Updated: 24 December 2026
+
+This is the larger system planned for later. Version 1 is a smaller Streamlit app.
+For its real files, see rupee_guardian_simple_structure.txt. For the order of what comes next, see PLAN.md.
+
+Already built in version 1, and where:
+  frontend/pages 01, 08, 09        -> ui/pages/dashboard.py, insights.py, assistant.py
+  frontend/pages 02, 03            -> ui/pages/add_expense.py
+  frontend/pages 04                -> ui/pages/settings.py (limits), dashboard.py and insights.py (results)
+  frontend/pages 05                -> ui/pages/goals.py
+  My Plan (new, not in this list)  -> ui/pages/plan.py, finance/routes.py, finance/saving_options.py
+  frontend/components              -> ui/style.py, ui/charts.py, ui/common.py
+  backend/app/finance              -> finance/ (except loans, investments and net worth)
+  backend/app/analytics            -> finance/insights.py (except the portfolio and report files)
+  backend/app/agents               -> agents/ (except loans and investments)
+  backend/app/utils                -> utils/
+  tests                            -> tests/
+
+Not built yet:
+  Loans and Investments pages, net worth, automatic categorisation, reports,
+  FastAPI (api, schemas, services), database (db, models, repositories, migrations), login, Docker
+
+rupee-guardian/
+│
+├── frontend/
+│   ├── app.py                         # Streamlit application entry point
+│   ├── config.py                      # Frontend configuration
+│   │
+│   ├── pages/
+│   │   ├── 01_dashboard.py            # Financial overview and key metrics
+│   │   ├── 02_transactions.py          # View, add and manage transactions
+│   │   ├── 03_import_data.py           # Upload and import CSV files
+│   │   ├── 04_budgets.py              # Manage monthly budgets
+│   │   ├── 05_goals.py                # Manage financial goals
+│   │   ├── 06_loans.py                # View and manage loans
+│   │   ├── 07_investments.py          # View investment portfolio
+│   │   ├── 08_analytics.py            # Financial analytics and charts
+│   │   └── 09_ai_assistant.py         # AI financial assistant
+│   │
+│   ├── components/
+│   │   ├── sidebar.py                 # Navigation sidebar
+│   │   ├── metric_cards.py             # Reusable metric cards
+│   │   ├── charts.py                   # Reusable charts
+│   │   ├── transaction_table.py        # Transaction table
+│   │   ├── financial_summary.py        # Financial summary display
+│   │   └── chat_interface.py            # AI chat interface
+│   │
+│   ├── services/
+│   │   ├── api_client.py              # Communicates with backend APIs
+│   │   ├── auth_service.py             # Frontend authentication handling
+│   │   └── session_service.py          # Manages Streamlit sessions
+│   │
+│   └── utils/
+│       ├── formatters.py               # Formats currency, dates and values
+│       └── validators.py               # Validates frontend inputs
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py                     # FastAPI application entry point
+│   │   ├── config.py                   # Backend configuration
+│   │   ├── dependencies.py              # Shared API dependencies
+│   │   │
+│   │   ├── api/
+│   │   │   ├── router.py               # Registers API routes
+│   │   │   └── routes/
+│   │   │       ├── auth.py             # Login and registration endpoints
+│   │   │       ├── profile.py          # Financial profile endpoints
+│   │   │       ├── accounts.py         # Bank and financial accounts
+│   │   │       ├── transactions.py     # Transaction CRUD endpoints
+│   │   │       ├── imports.py          # CSV import endpoints
+│   │   │       ├── budgets.py          # Budget endpoints
+│   │   │       ├── goals.py            # Financial goal endpoints
+│   │   │       ├── loans.py            # Loan endpoints
+│   │   │       ├── investments.py      # Investment endpoints
+│   │   │       ├── dashboard.py        # Dashboard data endpoints
+│   │   │       ├── analytics.py        # Analytics endpoints
+│   │   │       └── assistant.py        # AI assistant endpoints
+│   │   │
+│   │   ├── core/
+│   │   │   ├── security.py             # Authentication and authorization
+│   │   │   ├── exceptions.py           # Custom application exceptions
+│   │   │   ├── logging.py              # Application logging configuration
+│   │   │   └── constants.py            # Shared application constants
+│   │   │
+│   │   ├── db/
+│   │   │   ├── base.py                 # SQLAlchemy model registration
+│   │   │   ├── session.py              # Database connection and sessions
+│   │   │   └── init_db.py              # Database initialization
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.py                 # User database model
+│   │   │   ├── financial_profile.py    # User financial profile model
+│   │   │   ├── account.py              # Bank/account model
+│   │   │   ├── category.py             # Transaction category model
+│   │   │   ├── transaction.py          # Transaction model
+│   │   │   ├── import_batch.py         # CSV import history model
+│   │   │   ├── budget.py               # Budget model
+│   │   │   ├── goal.py                 # Financial goal model
+│   │   │   ├── loan.py                 # Loan model
+│   │   │   ├── investment.py           # Investment holding model
+│   │   │   ├── investment_transaction.py # Investment purchase/sale model
+│   │   │   ├── investment_valuation.py # Investment valuation history
+│   │   │   ├── financial_snapshot.py   # Periodic financial metrics snapshot
+│   │   │   └── chat.py                 # AI conversation history model
+│   │   │
+│   │   ├── schemas/
+│   │   │   ├── common.py               # Shared request/response schemas
+│   │   │   ├── auth.py                 # Authentication schemas
+│   │   │   ├── profile.py              # Financial profile schemas
+│   │   │   ├── account.py              # Account schemas
+│   │   │   ├── transaction.py          # Transaction schemas
+│   │   │   ├── import_data.py          # CSV import schemas
+│   │   │   ├── budget.py               # Budget schemas
+│   │   │   ├── goal.py                 # Goal schemas
+│   │   │   ├── loan.py                 # Loan schemas
+│   │   │   ├── investment.py           # Investment schemas
+│   │   │   ├── analytics.py            # Analytics response schemas
+│   │   │   └── assistant.py            # AI assistant schemas
+│   │   │
+│   │   ├── repositories/
+│   │   │   ├── base.py                 # Common database operations
+│   │   │   ├── user_repository.py      # User database operations
+│   │   │   ├── transaction_repository.py # Transaction database operations
+│   │   │   ├── budget_repository.py    # Budget database operations
+│   │   │   ├── goal_repository.py      # Goal database operations
+│   │   │   ├── loan_repository.py      # Loan database operations
+│   │   │   ├── investment_repository.py # Investment database operations
+│   │   │   └── snapshot_repository.py  # Financial snapshot operations
+│   │   │
+│   │   ├── services/
+│   │   │   ├── auth_service.py         # Authentication business logic
+│   │   │   ├── profile_service.py      # Financial profile management
+│   │   │   ├── transaction_service.py  # Transaction processing
+│   │   │   ├── import_service.py       # CSV import and processing workflow
+│   │   │   ├── categorization_service.py # Transaction categorization
+│   │   │   ├── budget_service.py       # Budget management
+│   │   │   ├── goal_service.py         # Goal management
+│   │   │   ├── loan_service.py         # Loan management
+│   │   │   ├── investment_service.py   # Investment management
+│   │   │   └── snapshot_service.py     # Creates and retrieves snapshots
+│   │   │
+│   │   ├── finance/
+│   │   │   ├── cashflow.py             # Income, expense and cash flow calculations
+│   │   │   ├── expense_calculator.py   # Expense calculations
+│   │   │   ├── budget_calculator.py    # Budget utilisation calculations
+│   │   │   ├── savings_calculator.py   # Savings and savings rate calculations
+│   │   │   ├── goal_calculator.py      # Goal contribution calculations
+│   │   │   ├── affordability_calculator.py # Purchase affordability calculations
+│   │   │   ├── loan_calculator.py      # EMI, interest and repayment calculations
+│   │   │   ├── investment_calculator.py # Investment value and return calculations
+│   │   │   ├── networth_calculator.py  # Assets minus liabilities
+│   │   │   ├── projection_calculator.py # Future financial projections
+│   │   │   └── financial_health.py     # Financial health indicators
+│   │   │
+│   │   ├── analytics/
+│   │   │   ├── expense_analyzer.py     # Analyses expense distribution
+│   │   │   ├── budget_analyzer.py      # Identifies budget overspending
+│   │   │   ├── trend_analyzer.py       # Monthly and historical trends
+│   │   │   ├── anomaly_detector.py     # Detects unusual transactions/spending
+│   │   │   ├── spending_patterns.py    # Identifies spending habits
+│   │   │   ├── portfolio_analyzer.py   # Analyses investment portfolio
+│   │   │   └── report_generator.py     # Generates financial reports
+│   │   │
+│   │   ├── agents/
+│   │   │   ├── graph.py                # Coordinates the AI workflow
+│   │   │   ├── state.py                # Stores state during AI execution
+│   │   │   ├── router.py               # Determines the type of user query
+│   │   │   ├── prompts.py              # System and task-specific prompts
+│   │   │   ├── llm.py                  # LLM connection and invocation
+│   │   │   ├── response_validator.py   # Validates AI-generated responses
+│   │   │   │
+│   │   │   ├── context/
+│   │   │   │   ├── context_builder.py  # Combines relevant financial contexts
+│   │   │   │   ├── json_converter.py  # Converts context into structured JSON
+│   │   │   │   ├── profile_context.py  # Prepares user financial profile
+│   │   │   │   ├── expense_context.py  # Prepares expense information
+│   │   │   │   ├── budget_context.py   # Prepares budget information
+│   │   │   │   ├── goal_context.py     # Prepares financial goal information
+│   │   │   │   ├── loan_context.py     # Prepares loan information
+│   │   │   │   ├── investment_context.py # Prepares investment information
+│   │   │   │   └── projection_context.py # Prepares future projections
+│   │   │   │
+│   │   │   └── tools/
+│   │   │       ├── financial_summary.py # Provides overall financial summary
+│   │   │       ├── expense_tools.py    # Provides expense analysis operations
+│   │   │       ├── budget_tools.py     # Provides budget-related operations
+│   │   │       ├── goal_tools.py       # Provides goal-related operations
+│   │   │       ├── affordability_tools.py # Provides affordability operations
+│   │   │       ├── loan_tools.py       # Provides loan-related operations
+│   │   │       ├── investment_tools.py # Provides investment-related operations
+│   │   │       └── projection_tools.py # Provides projection operations
+│   │   │
+│   │   └── utils/
+│   │       ├── date_utils.py           # Date and period utilities
+│   │       ├── money_utils.py          # Currency utilities
+│   │       ├── csv_utils.py            # CSV parsing helpers
+│   │       └── decimal_utils.py        # Accurate decimal arithmetic helpers
+│   │
+│   ├── migrations/
+│   │   ├── env.py                      # Alembic migration configuration
+│   │   └── versions/                   # Database migration scripts
+│   │
+│   └── alembic.ini                     # Alembic settings
+│
+├── tests/
+│   ├── unit/
+│   │   ├── test_cashflow.py            # Cash flow calculation tests
+│   │   ├── test_expenses.py            # Expense calculation tests
+│   │   ├── test_budget.py              # Budget calculation tests
+│   │   ├── test_goals.py               # Goal calculation tests
+│   │   ├── test_affordability.py       # Affordability tests
+│   │   ├── test_loans.py               # Loan calculation tests
+│   │   ├── test_investments.py         # Investment calculation tests
+│   │   └── test_projections.py         # Projection tests
+│   │
+│   ├── integration/
+│   │   ├── test_transactions_api.py    # Transaction API tests
+│   │   ├── test_import_pipeline.py     # CSV import workflow tests
+│   │   ├── test_financial_context.py   # Context generation tests
+│   │   └── test_assistant_graph.py     # AI workflow tests
+│   │
+│   └── fixtures/
+│       ├── sample_transactions.csv     # Sample transaction data
+│       └── sample_financial_profile.json # Sample user profile
+│
+├── data/
+│   ├── sample/                         # Sample datasets for development
+│   └── templates/                      # CSV/JSON input templates
+│
+├── scripts/
+│   ├── seed_categories.py              # Inserts default categories
+│   └── create_admin.py                 # Creates administrator account
+│
+├── docs/
+│   ├── architecture.md                 # Project architecture documentation
+│   ├── database_schema.md              # Database structure documentation
+│   ├── calculation_specification.md    # Financial calculation definitions
+│   ├── llm_context_specification.md    # JSON context structure documentation
+│   └── api_documentation.md             # API documentation
+│
+├── .env.example                        # Example environment variables
+├── .gitignore                          # Git exclusion rules
+├── .dockerignore                       # Docker build exclusions
+├── Dockerfile                          # Application container configuration
+├── docker-compose.yml                  # Multi-service container setup
+├── pyproject.toml                       # Python project/tool configuration
+├── requirements.txt                    # Python dependencies
+├── README.md                            # Project overview and setup
+└── LICENSE                              # Project license

@@ -1,0 +1,76 @@
+Rupee Guardian version 1, as built (24 December 2026)
+What comes later is in PLAN.md.
+
+rupee-guardian/
+│
+├── app.py                          # Starts the app and sets up the page menu
+│
+├── ui/
+│   ├── style.py                    # Cards, meters and other page styling
+│   ├── charts.py                   # Charts, each with a table view
+│   ├── common.py                   # Month picker, form helpers and messages
+│   ├── logo.svg, logo_dark.svg     # Logo for dark and light backgrounds
+│   └── pages/
+│       ├── dashboard.py            # One month at a glance
+│       ├── plan.py                 # Best route to budget, save and invest
+│       ├── add_expense.py          # Add, upload, search and delete entries
+│       ├── goals.py                # Targets and the monthly saving they need
+│       ├── insights.py             # Changes, unusual payments, projection, health score
+│       ├── assistant.py            # Chat with the AI
+│       └── settings.py             # Name, income, savings and budgets
+│
+├── finance/                        # All the arithmetic. No AI and no page code
+│   ├── money_data.py               # Loads everything the calculations need
+│   ├── expense_calculator.py       # Spending totals, by month and by type
+│   ├── cashflow.py                 # Income, spending and money left over
+│   ├── planning.py                 # Budgets, goals, affordability and projection
+│   ├── routes.py                   # Compares three routes and picks the best one
+│   ├── saving_options.py           # Kinds of places for money, by when it is needed
+│   ├── insights.py                 # What stands out in a month
+│   └── health.py                   # Health score and its parts
+│
+├── agents/                         # The AI assistant
+│   ├── graph.py                    # The steps: choose, calculate, write, check
+│   ├── tools.py                    # The 15 calculations the AI can pick from
+│   ├── prompts.py                  # Instructions for the AI
+│   ├── answer_check.py             # Checks every figure in an answer
+│   ├── router.py                   # Picks a calculation by keywords when there is no AI
+│   ├── plain_answer.py             # Shows results as text without the AI
+│   ├── llm_helper.py               # Connection to Groq
+│   └── context/
+│       ├── context_builder.py      # Facts the AI needs to pick a calculation
+│       └── json_converter.py       # Turns facts and results into JSON
+│
+├── utils/
+│   ├── csv_utils.py                # Reads the CSV and saves added entries
+│   ├── converter_utils.py          # Reads dates (day first) and amounts
+│   ├── money_utils.py              # Writes amounts the Indian way: ₹1,01,257.89
+│   └── settings_store.py           # Saves settings, budgets and goals
+│
+├── data/
+│   ├── raw/transactions.csv        # Original expenses. The app never changes it
+│   └── manual/
+│       ├── salary_profile.json     # Monthly income. The app never changes it
+│       ├── added_expenses.csv      # Entries added in the app (ignored by Git)
+│       └── my_settings.json        # Settings, budgets and goals (ignored by Git)
+│
+├── tests/
+│   ├── conftest.py                 # Gives every test its own copy of the data
+│   ├── test_data.py                # Reading, adding, uploading and deleting
+│   ├── test_finance.py             # Calculations
+│   ├── test_routes.py              # Best route and places for money
+│   ├── test_assistant.py           # AI steps, with a stand-in for the AI
+│   └── test_pages.py               # Opens and uses every page
+│
+├── docs/
+│   ├── PLAN.md                     # What is built, what comes later, and why
+│   ├── rupee_guardian_simple_structure.txt
+│   ├── detailed_structure_with_description.txt   # Long-term plan
+│   └── rupee_guardian_structure.txt              # Long-term plan, names only
+│
+├── .streamlit/config.toml          # Colours and app settings
+├── .env.example                    # Copy to .env and add a Groq key
+├── pytest.ini                      # Test settings
+├── requirements.txt                # Packages the app needs
+├── requirements-dev.txt            # The same, plus the test tool
+└── README.md
